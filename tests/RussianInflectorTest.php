@@ -24,6 +24,16 @@ class RussianInflectorTest extends \PHPUnit_Framework_TestCase
 		$this->assertEquals('5 сообщений', $this->inflector->pluralize(5, 'сообщение'));
 	}
 
+    public function testInflectWord()
+    {
+        $this->assertEquals('плов', $this->inflector->inflectWord('плов', Inflector::NOMINATIVE));
+        $this->assertEquals('плова', $this->inflector->inflectWord('плов', Inflector::GENITIVE));
+        $this->assertEquals('плову', $this->inflector->inflectWord('плов', Inflector::DATIVE));
+        $this->assertEquals('плов', $this->inflector->inflectWord('плов', Inflector::ACCUSATIVE));
+        $this->assertEquals('пловом', $this->inflector->inflectWord('плов', Inflector::ABLATIVE));
+        $this->assertEquals('плове', $this->inflector->inflectWord('плов', Inflector::PREPOSITIONAL));
+    }
+
 	public function testInflectName()
 	{
 		$this->assertEquals('Иванова Петра Викторовича', $this->inflector->inflectName('Иванов Петр Викторович', Inflector::GENITIVE));

@@ -95,6 +95,18 @@ class Inflection extends Component
 		return $this->inflector->pluralize($countOrWord, $word);
 	}
 
+    /**
+     * @param string $name
+     * @param integer $case
+     * @return string
+     */
+    public function inflectWord($name, $case)
+    {
+        if (!in_array($case, Inflector::getAllCases()))
+            throw new InvalidArgumentException('Case "'.$case.'" is not supported.');
+        return $this->inflector->inflectWord($name, $case);
+    }
+
 	/**
 	 * @param string $name
 	 * @param integer $case
